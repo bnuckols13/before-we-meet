@@ -8,6 +8,7 @@ A patient form to fill out before a biopsychosocial interview. One HTML file, 11
 2. Follow-up questions appear when an answer calls for them.
 3. The last page shows what was answered and what was skipped.
 4. **Save my answers** downloads `before-we-meet-YYYYMMDD-HHMM.csv`.
+5. **Save and stop here** works from any page. **Open my saved file** on the first page puts the answers back later.
 
 ## Where the answers go
 

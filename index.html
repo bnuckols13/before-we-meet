@@ -58,7 +58,8 @@ footer>div{display:flex;gap:12px;align-items:center;padding-top:12px;padding-bot
 .b:hover{border-color:var(--teal)}
 .b.main{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
 .b.main:hover{background:#0f524d}
-#next{margin-left:auto}
+#next,#stop{margin-left:auto}#stop:not([hidden])+#next{margin-left:0}
+.link{border:0;background:none;color:var(--teal);text-decoration:underline;text-underline-offset:3px;min-height:48px;padding:8px 6px;cursor:pointer}
 .sum{list-style:none;margin:22px 0;padding:0;border-top:1px solid var(--line)}
 .sum button{display:flex;width:100%;gap:16px;justify-content:space-between;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 4px;text-align:left;cursor:pointer;min-height:48px}
 .sum button:hover{background:var(--tint)}
@@ -82,11 +83,11 @@ footer>div{display:flex;gap:12px;align-items:center;padding-top:12px;padding-bot
 <body>
 <header><strong>Before we meet</strong><span class="beta">Beta</span><span id="where"></span><div class="bar" aria-hidden="true"><i id="fill"></i></div></header>
 <main id="main"></main>
-<footer><div><button class="b" id="back" type="button">Back</button><button class="b main" id="next" type="button">Next</button></div></footer>
+<footer><div><button class="b" id="back" type="button">Back</button><button class="link" id="stop" type="button">Save and stop here</button><button class="b main" id="next" type="button">Next</button></div></footer>
 <noscript><p style="padding:20px">This form needs JavaScript. You can also answer these questions out loud when we meet.</p></noscript>
 <script>
 'use strict';
-const VERSION='beta-1',KEY='before-we-meet-beta-1';
+const VERSION='beta-2',KEY='before-we-meet-beta-1';
 // Question: [id, type, wording, choices, show-when]. Types: tx short text, ar long text, ch pick one, mu pick any.
 // Show-when: 'id' means that answer is Yes. 'id=A|B' means that answer is A or B.
 // The ids match the interview page, so the two can be lined up later. Keep them stable.
@@ -277,6 +278,30 @@ function question(f){
   else{const b=el('div',f.t==='five'?'five':'opts'+(f.t==='ch'&&f.c.some(o=>o.length>26)?' long':''));f.c.forEach(o=>b.append(choice(f,o,f.t==='mu')));w.append(b)}
   return w}
 
+// Pick up a saved file again. Only answers this form could have written are put back.
+function parseCSV(t){t=t.replace(/^\ufeff/,'');const R=[];let r=[],c='',q=false;
+  for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=x}
+    else if(x==='"')q=true;else if(x===','){r.push(c);c=''}
+    else if(x==='\n'||x==='\r'){if(x==='\r'&&t[i+1]==='\n')i++;r.push(c);c='';if(r.some(Boolean))R.push(r);r=[]}else c+=x}
+  if(c||r.length){r.push(c);if(r.some(Boolean))R.push(r)}return R}
+function restore(text){
+  const R=parseCSV(text),H=R.shift()||[];if(H.slice(0,5).join()!=='id,page,question,answer,status')return -1;
+  const v={},B={};let n=0;R.forEach(r=>{v[r[0]]=String(r[3]||'').replace(/^'(?=[=+\-@\t])/,'')});
+  FLAT.forEach(f=>{let x=v[f.id];
+    if(f.t==='prov'){const o={};ROLES.forEach(r=>COLS.forEach(([k])=>{const y=v['prov_'+r.toLowerCase()+'_'+k];if(y){(o[r]=o[r]||{})[k]=y;n++}}));if(Object.keys(o).length)B.prov=o;return}
+    if(!x)return;
+    if(f.t==='mu'){x=x.split('; ').filter(y=>f.c.includes(y));if(!x.length)return}
+    else if(f.t==='ten'){if(!/^([1-9]|10)$/.test(x))return}
+    else if(f.c&&!f.c.includes(x))return;
+    B[f.id]=x;n++});
+  A=B;saved=true;return n}
+function reopen(){const d=el('p','lead','Already started? '),b=el('button','link','Open my saved file'),i=el('input'),m=el('span');b.type='button';b.style.cssText='padding:0 2px;min-height:32px';i.type='file';i.accept='.csv,text/csv';i.hidden=true;i.id='file';m.id='opened';m.setAttribute('role','status');
+  b.onclick=()=>i.click();
+  i.onchange=async()=>{const f=i.files[0];if(!f)return;if(Object.keys(A).length&&!confirm('Replace the answers on this page with the ones in your file?')){i.value='';return}
+    const n=restore(await f.text());if(n<0){m.textContent=' That is not a file from this form.';return}
+    keep();draw(false);$('#opened').textContent=' '+n+' answers are back. Choose Next to keep going.'};
+  d.append(b,i,m);return d}
+
 function finish(card){
   card.append(el('p','lead','Here is what you have answered. Blanks are fine. Choose a page to go back to it.'));
   const ul=el('ul','sum');
@@ -285,22 +310,23 @@ function finish(card){
   card.append(el('p','lead','Your answers are only in this browser tab. Saving puts them in a file on this device. Nothing is sent anywhere. Share the file only the way your therapist asked you to.'));
   const r=el('div','row'),s=el('button','b main','Save my answers'),x=el('button','b','Erase everything');s.type=x.type='button';s.id='save';x.id='erase';
   const m=el('div','after');m.hidden=true;m.id='saved';m.setAttribute('role','status');
-  s.onclick=()=>{const n=save();m.hidden=false;m.textContent='';m.append(el('p','lead','Saved as '+n+' in your downloads. Thank you. We will go over this together when we meet. If you are in crisis before then, call or text 988, or call 911.'),el('p','lead','Once you have shared it, delete the file from this device and choose Erase everything.'))};
+  s.onclick=()=>{const n=save();m.hidden=false;m.textContent='';m.append(el('p','lead','Saved as '+n+' in your downloads. Thank you. We will go over this together when we meet. If you are in crisis before then, call or text 988, or call 911.'),el('p','lead','Not finished? Open this page again later and choose "Open my saved file" on the first page.'),el('p','lead','Once you have shared it, delete the file from this device and choose Erase everything.'))};
   x.onclick=()=>{if(confirm('Erase every answer on this page? A file you already saved is not deleted.')){A={};saved=true;try{sessionStorage.removeItem(KEY)}catch(e){}go(0)}};
   r.append(s,x);card.append(r,m)}
 
 function draw(focus){
   const m=$('#main');m.textContent='';const card=el('section','page'),p=PAGES[at],h=el('h1','',p?p.n:'Save your answers');h.tabIndex=-1;card.append(h);
   if(p){if(p.lead)card.append(el('p','lead',p.lead));if(p.crisis)card.append(el('p','crisis','No one watches this form in real time. If you are in crisis, call or text 988, or call 911.'));if(p.sub){const s=el('p','lead',p.sub);s.style.cssText='font-weight:600;margin:22px 0 0';card.append(s)}
+    if(at===0)card.append(reopen());
     FLAT.filter(f=>f.page===p.n).forEach(f=>card.append(question(f)))}
   else finish(card);
   m.append(card);follow();
   $('#where').textContent=p?'Page '+(at+1)+' of '+LAST:'Last step';$('#fill').style.width=(at/LAST*100)+'%';
-  $('#back').hidden=at===0;$('#next').hidden=!p;$('#next').textContent=at===LAST-1?'Finish':'Next';
+  $('#back').hidden=at===0;$('#stop').hidden=!p||at===0||at===LAST-1;$('#next').hidden=!p;$('#next').textContent=at===LAST-1?'Finish':'Next';
   document.title=(p?p.n:'Save your answers')+' | Before we meet';
   if(focus){scrollTo(0,0);h.focus({preventScroll:true})}}
 function go(n){at=Math.max(0,Math.min(n,LAST));keep();draw(true)}
-$('#back').onclick=()=>go(at-1);
+$('#back').onclick=()=>go(at-1);$('#stop').onclick=()=>go(LAST);
 $('#next').onclick=()=>{
   if(at===0&&!done(BY.initials)){const w=$('#q-initials');if(!w.querySelector('.err')){const e=el('p','err','Please add your initials to continue.');e.id='e-initials';e.setAttribute('role','alert');w.append(e);const i=$('#i-initials');i.setAttribute('aria-describedby','e-initials');i.setAttribute('aria-invalid','true');i.addEventListener('input',()=>{e.remove();i.removeAttribute('aria-invalid');i.removeAttribute('aria-describedby')},{once:true})}$('#i-initials').focus();return}
   go(at+1)};
