@@ -87,7 +87,7 @@ footer>div{display:flex;gap:12px;align-items:center;padding-top:12px;padding-bot
 <noscript><p style="padding:20px">This form needs JavaScript. You can also answer these questions out loud when we meet.</p></noscript>
 <script>
 'use strict';
-const VERSION='beta-2',KEY='before-we-meet-beta-1';
+const VERSION='beta-3',KEY='before-we-meet-beta-1';
 // Question: [id, type, wording, choices, show-when]. Types: tx short text, ar long text, ch pick one, mu pick any.
 // Show-when: 'id' means that answer is Yes. 'id=A|B' means that answer is A or B.
 // The ids match the interview page, so the two can be lined up later. Keep them stable.
@@ -137,9 +137,30 @@ const PAGES=[
  ['feedx','ar','What gets in the way?',0,'feed'],
  ['offer','ar','How do you feel when someone offers you food?'],
  ['change','ar','How would a change in eating plans affect you, such as a different restaurant?']]},
-{n:'Your health',q:[
+{n:'Health check',lead:'If you are having chest pain right now, stop here and call 911.',q:[
  ['h5d','tx','When was your last physical exam, and with which doctor?'],
- ['meds','ar','What medications do you take? Put one on each line: name, dose, how you take it, how often, since when, and any side effects.'],
+ ['h5','ch','Was that exam more than a year ago?',YNS],
+ ['h1','ch','Have you had any chest pain in the past week?',YN],
+ ['h1x','ar','Tell us more about the chest pain.',0,'h1'],
+ ['h2','ch','Have you had a head injury since your last physical exam?',YN],
+ ['h2x','ar','What happened, and when?',0,'h2'],
+ ['h3','ch','Has your health changed in a big way since your last physical exam? Include anything others could catch, such as chickenpox, hepatitis, HIV, tuberculosis, or pneumonia.',YN],
+ ['h3x','ar','What changed?',0,'h3'],
+ ['h4','ch','Are you currently pregnant?',YNA],
+ ['meds','ar','What medications do you take? Put one on each line: name, dose, how you take it, how often, since when, and any side effects. Include over-the-counter medicines, herbals, and supplements.'],
+ ['pain','ch','Do you have any pain right now?',YN],
+ ['hpl','tx','Where is the pain, and what does it affect?',0,'pain'],
+ ['hps','ten','How bad is it?',['Very mild','The worst you can imagine'],'pain'],
+ ['hpd','mu','What does it feel like?',['Burning','Throbbing','Sharp','Aching','Pulling'],'pain'],
+ ['hpw','tx','When did it start?',0,'pain'],
+ ['hpf','tx','How often is it there, and how long does it last?',0,'pain'],
+ ['hpr','mu','What helps?',['Rest','Massage','Repositioning','Heat','Cold','Alternative therapy','Other'],'pain'],
+ ['hpm','mu','What makes it worse?',['Deep breath','Swallowing','Coughing','Standing','Sitting','Laying down','Movement'],'pain'],
+ ['hpp','tx','What have you tried, and did it work?',0,'pain'],
+ ['hpv','tx','Who treats it?',0,'pain'],
+ ['painb','ch','Could the pain get in the way of treatment?',YNS,'pain'],
+ ['painbx','ar','How could it get in the way?',0,'painb']]},
+{n:'Your health',q:[
  ['wlm','ch','Have you ever taken a medication that caused weight loss or changed your appetite?',YN],
  ['wlmx','ar','Which ones, and when?',0,'wlm'],
  ['bari','ch','Have you ever had weight loss surgery?',YN],
