@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#eef3f2">
+<title>Before we meet</title>
+<style>
+:root{--bg:#eef3f2;--card:#fff;--ink:#1b2a2b;--soft:#536465;--line:#d5dfde;--edge:#9fb2b0;--teal:#14655f;--tint:#e2f0ee;--warn:#8c2f3f;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI Variable Text","Segoe UI",-apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #58a9a1;outline-offset:2px}
+header,main,footer>div{max-width:720px;margin:0 auto;padding-left:20px;padding-right:20px}
+header{padding-top:26px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+header strong{font-weight:600}
+.beta{font-size:13px;border:1px solid var(--edge);border-radius:5px;padding:0 7px;color:var(--soft)}
+#where{margin-left:auto;font-size:15px;color:var(--soft);font-variant-numeric:tabular-nums}
+.bar{flex-basis:100%;height:6px;border-radius:3px;background:#d3dfdd;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .25s}
+main{padding-top:20px;padding-bottom:120px}
+.page{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px 34px}
+h1{font:600 29px/1.2 "Segoe UI Variable Display","Segoe UI",-apple-system,system-ui,sans-serif;margin:0 0 10px;text-wrap:balance}
+h1:focus{outline:none}
+.lead{margin:0 0 14px;max-width:58ch}
+.crisis{margin:0 0 8px;padding:12px 16px;border-radius:9px;background:var(--tint);font-weight:600;max-width:none}
+.q{border:0;margin:28px 0 0;padding:0;min-width:0}
+.q.kid{margin:16px 0 0 4px;padding:2px 0 2px 18px;border-left:3px solid #b9d6d2}
+.lab{display:block;float:none;padding:0;font-weight:600;margin-bottom:9px;max-width:60ch}
+legend.lab{width:100%}
+.lab em{font-style:normal;font-weight:400;color:var(--soft)}
+.opts{display:flex;flex-wrap:wrap;gap:9px}
+.opts.long{flex-direction:column;align-items:stretch}
+.o{position:relative;display:block;cursor:pointer}
+.o input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.o span{display:flex;align-items:center;min-height:46px;border:1px solid var(--edge);border-radius:9px;padding:8px 17px;background:#fff}
+.o:hover span{border-color:var(--teal)}
+.o input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
+.o input:focus-visible+span{outline:3px solid #58a9a1;outline-offset:2px}
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.five .o span{height:100%;padding:8px 6px;font-size:15px;line-height:1.25;justify-content:center;text-align:center}
+.ten{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.ten .o span{padding:8px 0;justify-content:center;font-variant-numeric:tabular-nums}
+.ends{display:flex;justify-content:space-between;gap:20px;font-size:15px;color:var(--soft);margin-top:7px}
+.t{display:block;width:100%;border:1px solid var(--edge);border-radius:9px;padding:11px 13px;background:#fff;min-height:46px}
+textarea.t{min-height:104px;resize:vertical;field-sizing:content}
+.err{color:var(--warn);font-weight:600;margin:8px 0 0}
+.who{display:grid;grid-template-columns:104px 1fr 1fr 1fr;gap:8px;align-items:center;margin-top:8px}
+.who b{font-weight:600}
+.who.head{font-size:15px;color:var(--soft)}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line)}
+footer>div{display:flex;gap:12px;align-items:center;padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.b{border:1px solid var(--edge);background:#fff;border-radius:9px;min-height:48px;padding:8px 22px;cursor:pointer}
+.b:hover{border-color:var(--teal)}
+.b.main{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+.b.main:hover{background:#0f524d}
+#next{margin-left:auto}
+.sum{list-style:none;margin:22px 0;padding:0;border-top:1px solid var(--line)}
+.sum button{display:flex;width:100%;gap:16px;justify-content:space-between;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 4px;text-align:left;cursor:pointer;min-height:48px}
+.sum button:hover{background:var(--tint)}
+.sum span+span{color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.after{border-top:1px solid var(--line);margin-top:26px;padding-top:22px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 0}
+@media(max-width:600px){
+ header,main,footer>div{padding-left:16px;padding-right:16px}
+ .page{padding:24px 18px 28px}
+ h1{font-size:26px}
+ .five{grid-template-columns:1fr}
+ .five .o span{justify-content:flex-start;padding:8px 15px;font-size:17px;text-align:left}
+ .ten{grid-template-columns:repeat(5,1fr)}
+ .who.head{display:none}
+ .who{grid-template-columns:1fr;margin-top:18px}
+}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media print{footer,header{display:none}}
+</style>
+</head>
+<body>
+<header><strong>Before we meet</strong><span class="beta">Beta</span><span id="where"></span><div class="bar" aria-hidden="true"><i id="fill"></i></div></header>
+<main id="main"></main>
+<footer><div><button class="b" id="back" type="button">Back</button><button class="b main" id="next" type="button">Next</button></div></footer>
+<noscript><p style="padding:20px">This form needs JavaScript. You can also answer these questions out loud when we meet.</p></noscript>
+<script>
+'use strict';
+const VERSION='beta-1',KEY='before-we-meet-beta-1';
+// Question: [id, type, wording, choices, show-when]. Types: tx short text, ar long text, ch pick one, mu pick any.
+// Show-when: 'id' means that answer is Yes. 'id=A|B' means that answer is A or B.
+// The ids match the interview page, so the two can be lined up later. Keep them stable.
+const YN=['Yes','No'],YNS=['Yes','No','Not sure'],YNA=['Yes','No','Does not apply'];
+const HOW=['0 Not at all','1 A little bit','2 Moderately','3 Quite a bit','4 Extremely'];
+const PAGES=[
+{n:'About you',lead:'Answering these now leaves more of our hour for talking. Skip anything you would rather answer out loud.',crisis:1,q:[
+ ['initials','tx','Your initials'],
+ ['nick','ch','Do you go by a name other than your given name?',YN],
+ ['nickname','tx','What name should we use?',0,'nick'],
+ ['pron','ch','What pronouns do you use?',['She/her','He/him','They/them','Other']],
+ ['pronx','tx','Which pronouns?',0,'pron=Other'],
+ ['lang','ch','What is the main language for you and your family?',['English only','English and another','Another language']],
+ ['langx','tx','Which language?',0,'lang=English and another|Another language'],
+ ['eng','ch','Do you have any trouble understanding, speaking, or reading English?',YN],
+ ['engx','tx','What would help?',0,'eng']]},
+{n:'What brings you here',q:[
+ ['cc','ar','What brings you to treatment, and why now?'],
+ ['ref','ch','What kind of care were you in right before this?',['None','Outpatient, not for an eating disorder','Outpatient, for an eating disorder','IOP','PHP','Residential','Inpatient']],
+ ['goals','ar','What do you want to be different when this is over?']]},
+{n:'Home and support',q:[
+ ['house','ch','Where are you living right now?',['I have a steady place to live','I have a place today but worry about losing it','I do not have a steady place to live']],
+ ['hh','ar','Who lives with you, and what is it like there?'],
+ ['homeok','ch','Does your home support your recovery?',YN],
+ ['supp','ar','Who supports you?'],
+ ['relimp','ar','How has what brings you here affected your relationships?'],
+ ['rel','ch','Are you in a relationship now, or have you been?',YN],
+ ['relx','ar','Tell us about it: how long, how it feels, and how it has been affected.',0,'rel'],
+ ['kids','ch','Do you have children?',YN],
+ ['kidsx','tx','How old are they, and do they live with you?',0,'kids'],
+ ['scale','ten','Thinking of your inner strengths, support, home, and beliefs together, how strong do they feel?',['Very little support','Strong and steady']]]},
+{n:'Eating',q:[
+ ['day','ar','What do you usually eat and drink in a day? Please leave out numbers such as calories.'],
+ ['ar1','ch','Do you mostly eat foods with a similar color, consistency, or texture?',YN],
+ ['ar1x','ar','Tell us more.',0,'ar1'],
+ ['ar2','ch','Have you ever had problems with chewing, swallowing, or choking?',YN],
+ ['ar2x','ar','Tell us more.',0,'ar2'],
+ ['ar3','ch','Have you ever regularly used supplements like Boost or Ensure?',YN],
+ ['ar3x','ar','Tell us more.',0,'ar3'],
+ ['ar4','ch','Have you ever needed a feeding tube?',YN],
+ ['ar4x','ar','When, and why?',0,'ar4'],
+ ['same','ch','Do you tend to eat the same foods over and over?',YN],
+ ['nointerest','ch','Do you ever notice a lack of interest in food?',YN],
+ ['forget','ch','Do you forget to eat when you are focused on something?',YN],
+ ['avoid','ch','Do you try to avoid eating in public or around others?',YN],
+ ['feed','ch','Does anything get in the way of shopping, cooking, or cleaning up?',YN],
+ ['feedx','ar','What gets in the way?',0,'feed'],
+ ['offer','ar','How do you feel when someone offers you food?'],
+ ['change','ar','How would a change in eating plans affect you, such as a different restaurant?']]},
+{n:'Your health',q:[
+ ['h5d','tx','When was your last physical exam, and with which doctor?'],
+ ['meds','ar','What medications do you take? Put one on each line: name, dose, how you take it, how often, since when, and any side effects.'],
+ ['wlm','ch','Have you ever taken a medication that caused weight loss or changed your appetite?',YN],
+ ['wlmx','ar','Which ones, and when?',0,'wlm'],
+ ['bari','ch','Have you ever had weight loss surgery?',YN],
+ ['barix','tx','Which surgery, and when?',0,'bari'],
+ ['sx','mu','Have you had any of these?',['Dizziness','Fainting','Feeling cold often','Dehydration','Constipation','Heart racing','Hair loss','Stomach pain or reflux','None']],
+ ['disab','ch','Do you have a physical disability?',YN],
+ ['disabx','ar','Tell us about it, and what would help.',0,'disab'],
+ ['tb','ch','Have you ever had a positive TB test?',YNS],
+ ['sleep','mu','Do you have any sleep problems?',['Nightmares','Trouble falling asleep','Trouble staying asleep','Sleeping too much','None']],
+ ['contra','ch','Do you use birth control that affects your periods?',YNA],
+ ['contrax','tx','Which kind?',0,'contra'],
+ ['lmp','tx','When was your last period?'],
+ ['am1','ch','Have your periods stopped now?',YNA],
+ ['am2','ch','Have they ever stopped in the past?',YNA]]},
+{n:'Your care team',q:[
+ ['prov','prov','Past programs and current providers'],
+ ['dx','ar','What diagnoses have you been given in the past?'],
+ ['fbt','ch','Have you and your family done Family Based Treatment, also called Maudsley?',YNS],
+ ['fbtx','ar','What did you think of it?',0,'fbt'],
+ ['att','ch','Could anything get in the way of coming to program?',YN],
+ ['attbx','ar','What could get in the way?',0,'att'],
+ ['trans','ch','In the past 12 months, has a lack of transportation kept you from appointments, work, or things you need?',YN],
+ ['paym','ch','Do you have trouble paying for medications?',YN]]},
+{n:'Feelings',q:[
+ ['feel','mu','Which of these have you felt, now or in the past?',['Anger','Anxiety','Denial of feelings','Disconnection from reality','Guilt','Hopelessness','Irritability','Loneliness','Mood swings','Numbness or emptiness','Restlessness','Sadness','Shame','Sluggishness or fatigue','Social anxiety','Worthlessness','None']],
+ ['feelx','ar','Anything you want to add about those feelings?'],
+ ['thk','mu','Which of these have you noticed, now or in the past?',['Poor concentration','Trouble making decisions','Racing thoughts','Risk-taking','Loss of interest or pleasure','Isolation','None']],
+ ['thkx','ar','Anything you want to add?'],
+ ['pan','ch','Have you ever had a panic attack?',YNS],
+ ['panf','tx','How often do they happen?',0,'pan'],
+ ['pant','ar','What sets them off, or do they come out of nowhere?',0,'pan'],
+ ['pans','mu','What happens during one?',['Pounding heart','Sweating','Shaking','Shortness of breath','Choking feeling','Chest pain','Nausea','Dizzy or faint','Chills or heat','Numbness or tingling','Things feel unreal','Feeling outside yourself','Fear of losing control','Fear of dying'],'pan'],
+ ['ocd','ch','Do you have thoughts you can\'t stop, or actions you can\'t stop doing?',YN],
+ ['ocdx','ar','Tell us about them, and whether the actions ease anxiety.',0,'ocd'],
+ ['nd','ch','Do you identify as neurodivergent?',YNS],
+ ['ndx','tx','Tell us more if you would like.',0,'nd'],
+ ['pers','ch','Which of these sounds most like you?',['Goal-oriented, risk-taking, good under stress','Relationship oriented, outgoing, enthusiastic','Detail-oriented, logical, prepared','Task-oriented, stabilizing, cautious']],
+ ['scr','tx','About how many hours a day do you spend on screens?'],
+ ['scra','tx','What do you mostly do on them?'],
+ ['scrc','tx','How often do you feel the need to check your phone?'],
+ ['scrf','tx','How do you feel after a long time on a screen?']]},
+{n:'Stress over the past month',lead:'These are problems people sometimes have after a very stressful experience. Keep your worst event in mind. You do not need to write what it was. If this does not apply to you, go to the next page.',sub:'In the past month, how much were you bothered by:',q:[
+ 'Repeated, disturbing, and unwanted memories of the stressful experience?',
+ 'Repeated, disturbing dreams of the stressful experience?',
+ 'Suddenly feeling or acting as if the stressful experience were actually happening again (as if you were actually back there reliving it)?',
+ 'Feeling very upset when something reminded you of the stressful experience?',
+ 'Having strong physical reactions when something reminded you of the stressful experience (for example, heart pounding, trouble breathing, sweating)?',
+ 'Avoiding memories, thoughts, or feelings related to the stressful experience?',
+ 'Avoiding external reminders of the stressful experience (for example, people, places, conversations, activities, objects, or situations)?',
+ 'Trouble remembering important parts of the stressful experience?',
+ 'Having strong negative beliefs about yourself, other people, or the world (for example, having thoughts such as: I am bad, there is something seriously wrong with me, no one can be trusted, the world is completely dangerous)?',
+ 'Blaming yourself or someone else for the stressful experience or what happened after it?',
+ 'Having strong negative feelings such as fear, horror, anger, guilt, or shame?',
+ 'Loss of interest in activities that you used to enjoy?',
+ 'Feeling distant or cut off from other people?',
+ 'Trouble experiencing positive feelings (for example, being unable to feel happiness or have loving feelings for people close to you)?',
+ 'Irritable behavior, angry outbursts, or acting aggressively?',
+ 'Taking too many risks or doing things that could cause you harm?',
+ 'Being "superalert" or watchful or on guard?',
+ 'Feeling jumpy or easily startled?',
+ 'Having difficulty concentrating?',
+ 'Trouble falling or staying asleep?'].map((t,i)=>['pcl'+i,'five',t,HOW])},
+{n:'Who you are',q:[
+ ['cis','ch','Does the sex you were assigned at birth match your gender?',YNS],
+ ['gen','tx','Which words describe your gender?'],
+ ['ori','tx','Which words describe your sexual orientation?'],
+ ['famk','ch','Do the family members taking part in your treatment know both?',['Yes','No','Not sure','Does not apply']],
+ ['gsafe','ch','Do you feel comfortable and safe in your identity?',YN],
+ ['aff','ar','How can staff affirm you?'],
+ ['fhx','mu','Has anyone in your family had any of these?',['Anxiety','Depression','Eating disorder','Substance use','Other','None']],
+ ['fhxx','ar','Who, and what?',0,'fhx=Anxiety|Depression|Eating disorder|Substance use|Other'],
+ ['spi','ch','Do you have a religious or spiritual belief?',YN],
+ ['spix','ar','What is it, how do you practice, and could it help your recovery?',0,'spi'],
+ ['race','tx','What is your race?'],
+ ['eth','tx','What is your ethnicity?'],
+ ['cul','ar','Are there cultural values that could support your recovery, or make it harder?']]},
+{n:'Daily life',q:[
+ ['lei','ar','What do you do for fun, and how has that been affected?'],
+ ['hs','ch','Do you have a high school diploma or GED?',YN],
+ ['deg','tx','What is the highest grade or degree you finished?'],
+ ['iep','ch','Do you have an IEP, a 504 plan, or another school support plan?',YN],
+ ['enr','ch','Are you in school now?',YN],
+ ['edg','ar','Do you have any education goals?'],
+ ['job','ch','What is your work status?',['Employed','Unemployed','On leave','Student','Retired']],
+ ['jobx','tx','What is your job? If you are not working, why, and when did you last work?'],
+ ['jobi','ch','Has your work been affected?',YNA],
+ ['jobp','ar','What problems have come up at work?',0,'jobi'],
+ ['empn','ch','Does your employer need to be told about your treatment?',YNA],
+ ['dep','ch','Do you depend on anyone else for money?',YN],
+ ['fr','ch','Are you a first responder, or were you ever?',YN],
+ ['frx','tx','What was your role, for how long, and are you still active?',0,'fr'],
+ ['mil','ch','Have you ever served in the military?',YN],
+ ['milx','ar','Which branch, active or reserve, any deployments, and current status?',0,'mil']]},
+{n:'What helps you',q:[
+ ['str','ar','What are you good at, or what gets you through hard times?'],
+ ['need','ar','What do you need from treatment?'],
+ ['pref','ar','How do you learn best?'],
+ ['safe','ar','What would help you feel welcome and safe?']]}
+];
+const ROLES=['Program','Therapist','Dietitian','Physician','Psychiatrist','Other'];
+const COLS=[['name','Name'],['contact','Phone or email'],['last','Dates or last seen']];
+const LAST=PAGES.length;            // index of the finish page
+let A={},at=0,saved=true;           // answers, current page, saved since last change
+try{const s=JSON.parse(sessionStorage.getItem(KEY)||'{}');A=s.A||{};at=Math.min(s.at||0,LAST);saved=s.saved!==false}catch(e){}
+const keep=()=>{try{sessionStorage.setItem(KEY,JSON.stringify({A,at,saved}))}catch(e){}};
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const FLAT=PAGES.flatMap(p=>p.q.map(q=>({id:q[0],t:q[1],q:q[2],c:q[3]||null,w:q[4]||'',page:p.n})));
+const BY=Object.fromEntries(FLAT.map(f=>[f.id,f]));
+function shown(f){if(!f.w)return true;const [id,v]=f.w.split('=');if(!shown(BY[id]))return false;const x=A[id],want=v?v.split('|'):['Yes'];return Array.isArray(x)?x.some(y=>want.includes(y)):want.includes(x)}
+function done(f){const x=A[f.id];if(f.t==='prov')return !!x&&Object.values(x).some(r=>Object.values(r).some(y=>y.trim()));return Array.isArray(x)?x.length>0:!!(x&&String(x).trim())}
+function put(id,x){if(x==null||x===''||(Array.isArray(x)&&!x.length))delete A[id];else A[id]=x;saved=false;keep();follow()}
+function follow(){FLAT.forEach(f=>{if(f.w){const e=$('#q-'+f.id);if(e)e.hidden=!shown(f)}})}
+
+function choice(f,opt,multi){
+  const l=el('label','o'),i=el('input');i.type=multi?'checkbox':'radio';i.name=f.id;i.value=opt;
+  const has=()=>multi?(A[f.id]||[]).includes(opt):A[f.id]===opt;
+  i.checked=has();
+  if(multi)i.onchange=()=>{let a=(A[f.id]||[]).filter(x=>x!==opt);if(i.checked)a=opt==='None'?['None']:a.filter(x=>x!=='None').concat(opt);
+    a=f.c.filter(x=>a.includes(x));put(f.id,a);document.querySelectorAll('input[name="'+f.id+'"]').forEach(x=>{x.checked=a.includes(x.value)})};
+  else{i.onchange=()=>put(f.id,opt);let was=false;                       // pressing a chosen answer again clears it
+    l.onpointerdown=()=>{was=i.checked};i.onkeydown=()=>{was=false};
+    i.onclick=()=>{if(was){i.checked=false;put(f.id,null)}was=false}}
+  l.append(i,el('span','',opt));return l}
+
+function question(f){
+  const text=f.t==='tx'||f.t==='ar',w=el(text?'div':'fieldset','q'+(f.w?' kid':''));w.id='q-'+f.id;
+  const lab=el(text?'label':'legend','lab',f.q);w.append(lab);
+  if(f.id==='initials')lab.append(el('em','',' (required)'));
+  if(text){const i=el(f.t==='ar'?'textarea':'input','t');i.id='i-'+f.id;lab.htmlFor=i.id;i.autocomplete='off';i.value=A[f.id]||'';i.oninput=()=>put(f.id,i.value);w.append(i)}
+  else if(f.t==='prov'){
+    const hd=el('div','who head');hd.setAttribute('aria-hidden','true');hd.append(el('span'),...COLS.map(c=>el('span','',c[1])));w.append(hd);
+    ROLES.forEach(r=>{const g=el('div','who');g.append(el('b','',r));COLS.forEach(([k,n])=>{const i=el('input','t');i.autocomplete='off';i.placeholder=matchMedia('(max-width:600px)').matches?n:'';i.setAttribute('aria-label',r+': '+n);i.value=((A.prov||{})[r]||{})[k]||'';
+      i.oninput=()=>{const p=JSON.parse(JSON.stringify(A.prov||{}));(p[r]=p[r]||{})[k]=i.value;put('prov',p)};g.append(i)});w.append(g)})}
+  else if(f.t==='ten'){const b=el('div','ten');for(let n=1;n<=10;n++)b.append(choice(f,String(n)));const e=el('div','ends');e.append(el('span','','1 is '+f.c[0].toLowerCase()),el('span','','10 is '+f.c[1].toLowerCase()));w.append(b,e)}
+  else{const b=el('div',f.t==='five'?'five':'opts'+(f.t==='ch'&&f.c.some(o=>o.length>26)?' long':''));f.c.forEach(o=>b.append(choice(f,o,f.t==='mu')));w.append(b)}
+  return w}
+
+function finish(card){
+  card.append(el('p','lead','Here is what you have answered. Blanks are fine. Choose a page to go back to it.'));
+  const ul=el('ul','sum');
+  PAGES.forEach((p,i)=>{const v=FLAT.filter(f=>f.page===p.n&&shown(f)),n=v.filter(done).length,li=el('li'),b=el('button');b.type='button';b.append(el('span','',p.n),el('span','',n+' of '+v.length+' answered'));b.onclick=()=>go(i);li.append(b);ul.append(li)});
+  card.append(ul);
+  card.append(el('p','lead','Your answers are only in this browser tab. Saving puts them in a file on this device. Nothing is sent anywhere. Share the file only the way your therapist asked you to.'));
+  const r=el('div','row'),s=el('button','b main','Save my answers'),x=el('button','b','Erase everything');s.type=x.type='button';s.id='save';x.id='erase';
+  const m=el('div','after');m.hidden=true;m.id='saved';m.setAttribute('role','status');
+  s.onclick=()=>{const n=save();m.hidden=false;m.textContent='';m.append(el('p','lead','Saved as '+n+' in your downloads. Thank you. We will go over this together when we meet. If you are in crisis before then, call or text 988, or call 911.'),el('p','lead','Once you have shared it, delete the file from this device and choose Erase everything.'))};
+  x.onclick=()=>{if(confirm('Erase every answer on this page? A file you already saved is not deleted.')){A={};saved=true;try{sessionStorage.removeItem(KEY)}catch(e){}go(0)}};
+  r.append(s,x);card.append(r,m)}
+
+function draw(focus){
+  const m=$('#main');m.textContent='';const card=el('section','page'),p=PAGES[at],h=el('h1','',p?p.n:'Save your answers');h.tabIndex=-1;card.append(h);
+  if(p){if(p.lead)card.append(el('p','lead',p.lead));if(p.crisis)card.append(el('p','crisis','No one watches this form in real time. If you are in crisis, call or text 988, or call 911.'));if(p.sub){const s=el('p','lead',p.sub);s.style.cssText='font-weight:600;margin:22px 0 0';card.append(s)}
+    FLAT.filter(f=>f.page===p.n).forEach(f=>card.append(question(f)))}
+  else finish(card);
+  m.append(card);follow();
+  $('#where').textContent=p?'Page '+(at+1)+' of '+LAST:'Last step';$('#fill').style.width=(at/LAST*100)+'%';
+  $('#back').hidden=at===0;$('#next').hidden=!p;$('#next').textContent=at===LAST-1?'Finish':'Next';
+  document.title=(p?p.n:'Save your answers')+' | Before we meet';
+  if(focus){scrollTo(0,0);h.focus({preventScroll:true})}}
+function go(n){at=Math.max(0,Math.min(n,LAST));keep();draw(true)}
+$('#back').onclick=()=>go(at-1);
+$('#next').onclick=()=>{
+  if(at===0&&!done(BY.initials)){const w=$('#q-initials');if(!w.querySelector('.err')){const e=el('p','err','Please add your initials to continue.');e.id='e-initials';e.setAttribute('role','alert');w.append(e);const i=$('#i-initials');i.setAttribute('aria-describedby','e-initials');i.setAttribute('aria-invalid','true');i.addEventListener('input',()=>{e.remove();i.removeAttribute('aria-invalid');i.removeAttribute('aria-describedby')},{once:true})}$('#i-initials').focus();return}
+  go(at+1)};
+
+// CSV: one row per question the person saw. A blank answer means it was skipped. It never means "no".
+function rows(now){
+  const out=[['id','page','question','answer','status'],['form_version','','',VERSION,''],['saved_at','','',now.toString(),'']];
+  FLAT.forEach(f=>{if(!shown(f))return;
+    if(f.t==='prov'){ROLES.forEach(r=>COLS.forEach(([k,n])=>{const x=(((A.prov||{})[r]||{})[k]||'').trim();out.push(['prov_'+r.toLowerCase()+'_'+k,f.page,f.q+': '+r+', '+n.toLowerCase(),x,x?'answered':'skipped'])}));return}
+    const par=f.w?BY[f.w.split('=')[0]].q+' ':'',x=A[f.id],v=Array.isArray(x)?x.join('; '):String(x??'').trim();
+    out.push([f.id,f.page,par+f.q,v,v?'answered':'skipped'])});
+  return out}
+// A leading apostrophe stops a spreadsheet from running an answer that starts with = + - or @ as a formula.
+const cell=x=>{let s=String(x).replace(/\r\n?/g,'\n');if(/^[=+\-@\t]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+const csv=now=>'﻿'+rows(now).map(r=>r.map(cell).join(',')).join('\r\n')+'\r\n';
+function save(){
+  const d=new Date(),z=n=>String(n).padStart(2,'0'),n='before-we-meet-'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'-'+z(d.getHours())+z(d.getMinutes())+'.csv';
+  const u=URL.createObjectURL(new Blob([csv(d)],{type:'text/csv;charset=utf-8'})),a=el('a');a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
+  saved=true;keep();return n}
+addEventListener('beforeunload',e=>{if(!saved&&Object.keys(A).length)e.preventDefault()});
+draw(false);
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+*.csv
+!sample/made-up-answers.csv
+.DS_Store
+Thumbs.db
